@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import { readFileSync } from "node:fs";
+
 import { getDailyColor } from "daily-color";
 
 import { Bridge, discoverBridges, UnreachableError } from "../src/bridge.js";
@@ -23,6 +25,7 @@ Commands:
 Options:
   -d, --date <date>   another day's color, like 2027-01-01 or tomorrow
   -h, --help          show this help
+  -v, --version       show the version number
 
 Settings are kept in ${CONFIG_FILE}`;
 
@@ -62,6 +65,10 @@ for (let i = 0; i < args.length; i++) {
   const arg = args[i];
   if (arg === "-h" || arg === "--help") {
     console.log(HELP);
+    process.exit(0);
+  } else if (arg === "-v" || arg === "--version") {
+    const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    console.log(version);
     process.exit(0);
   } else if (arg === "setup") {
     runSetup = true;
