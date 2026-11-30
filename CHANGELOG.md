@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/druewilding/daily-color-hue/compare/v1.2.0...v1.2.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* Call the scene Daily color, to match daily-color ([#6](https://github.com/druewilding/daily-color-hue/issues/6)) ([2a37f97](https://github.com/druewilding/daily-color-hue/commit/2a37f97f50e6b6224dbebcb8c8cd3d7e0f9d623c))
+
 ## [1.2.0](https://github.com/druewilding/daily-color-hue/compare/v1.1.0...v1.2.0) (2026-11-30)
 
 
