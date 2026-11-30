@@ -22,7 +22,7 @@ const lights = [
 ];
 
 // Pretends to be a bridge, remembering what was asked of it
-function fakeBridge({ scenes = [], missing = [] } = {}) {
+function fakeBridge({ scenes = [] } = {}) {
   const calls = [];
   return {
     calls,
@@ -31,7 +31,6 @@ function fakeBridge({ scenes = [], missing = [] } = {}) {
     },
     async put(resource, body) {
       calls.push(["put", resource, body]);
-      if (missing.includes(resource)) throw Object.assign(new Error("not found"), { status: 404 });
     },
     async post(resource, body) {
       calls.push(["post", resource, body]);
@@ -76,25 +75,38 @@ test("the scene turns every light on, at full brightness, with the color lights 
   ]);
 });
 
-test("finds the scene by its name and room", () => {
+test("finds the scene it knows about, or else by its name and room", () => {
   const scenes = [
     { id: "a", metadata: { name: SCENE_NAME }, group: { rid: "hall" } },
     { id: "b", metadata: { name: "Relax" }, group: { rid: "living" } },
     { id: "c", metadata: { name: SCENE_NAME }, group: { rid: "living" } },
+    { id: "mine", metadata: { name: "My own name" }, group: { rid: "living" } },
   ];
+  assert.equal(findScene(scenes, "living", "mine").id, "mine");
+  assert.equal(findScene(scenes, "living", "gone").id, "c");
   assert.equal(findScene(scenes, "living").id, "c");
   assert.equal(findScene(scenes, "nowhere"), undefined);
 });
 
-test("updates the scene it knows about", async () => {
-  const bridge = fakeBridge();
+test("updates the scene it knows about, keeping a name of your own", async () => {
+  const scenes = [{ id: "known", metadata: { name: "My own name" }, group: { rid: "living" } }];
+  const bridge = fakeBridge({ scenes });
   const result = await updateScene(bridge, { roomId: "living", sceneId: "known" }, "#ff0000");
   assert.equal(result.sceneId, "known");
   assert.equal(result.created, false);
-  assert.deepEqual(
-    bridge.calls.map(([method, resource]) => [method, resource]),
-    [["put", "scene/known"]]
-  );
+  const [[method, resource, body]] = bridge.calls;
+  assert.equal(method, "put");
+  assert.equal(resource, "scene/known");
+  assert.equal(body.metadata, undefined);
+  assert.equal(body.actions.length, 2);
+});
+
+test("renames a scene from before it was spelled color", async () => {
+  const scenes = [{ id: "known", metadata: { name: "Daily colour" }, group: { rid: "living" } }];
+  const bridge = fakeBridge({ scenes });
+  await updateScene(bridge, { roomId: "living", sceneId: "known" }, "#ff0000");
+  const [[, , body]] = bridge.calls;
+  assert.deepEqual(body.metadata, { name: "Daily color" });
 });
 
 test("makes the scene the first time", async () => {
@@ -105,7 +117,7 @@ test("makes the scene the first time", async () => {
   const [[method, resource, body]] = bridge.calls;
   assert.equal(method, "post");
   assert.equal(resource, "scene");
-  assert.equal(body.metadata.name, SCENE_NAME);
+  assert.equal(body.metadata.name, "Daily color");
   assert.deepEqual(body.group, { rid: "living", rtype: "room" });
   // The bridge wants every light in the room, white ones too
   assert.deepEqual(
@@ -114,17 +126,14 @@ test("makes the scene the first time", async () => {
   );
 });
 
-test("uses a scene of the same name if the known one was deleted", async () => {
+test("uses the room's scene of the same name if the known one was deleted", async () => {
   const scenes = [{ id: "other", metadata: { name: SCENE_NAME }, group: { rid: "living" } }];
-  const bridge = fakeBridge({ scenes, missing: ["scene/gone"] });
+  const bridge = fakeBridge({ scenes });
   const result = await updateScene(bridge, { roomId: "living", sceneId: "gone" }, "#ff0000");
   assert.equal(result.sceneId, "other");
   assert.deepEqual(
     bridge.calls.map(([method, resource]) => [method, resource]),
-    [
-      ["put", "scene/gone"],
-      ["put", "scene/other"],
-    ]
+    [["put", "scene/other"]]
   );
 });
 
