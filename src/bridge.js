@@ -79,7 +79,7 @@ export class Bridge {
     const { status, json } = await send(this.host, method, `/clip/v2/resource/${resource}`, { key: this.key, body });
     if (status === 401 || status === 403) {
       throw new BridgeError(
-        'The bridge doesn\'t accept the app key any more. Run "daily-color-hue setup" to get a new one.',
+        'The bridge doesn\'t accept the app key any more. Run "dailyhue setup" to get a new one.',
         status
       );
     }

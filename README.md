@@ -12,12 +12,12 @@ You need [Node.js](https://nodejs.org) 24 or newer, and a computer on the same n
 npm install --global daily-color-hue
 ```
 
-Or run it without installing, using `npx daily-color-hue` wherever it says `daily-color-hue` below.
+That gives you the `dailyhue` command. Or run it without installing, using `npx daily-color-hue` wherever it says `dailyhue` below.
 
 ## Use
 
 ```bash
-daily-color-hue
+dailyhue
 ```
 
 The first time, it:
@@ -30,14 +30,14 @@ The first time, it:
 After that, running it updates the scene to the day's color. To choose another room or bridge:
 
 ```bash
-daily-color-hue setup
+dailyhue setup
 ```
 
 To see another day's color, put it in the scene with `--date`. Run it again without `--date` to go back to today's color:
 
 ```bash
-daily-color-hue --date tomorrow
-daily-color-hue --date 2027-01-01
+dailyhue --date tomorrow
+dailyhue --date 2027-01-01
 ```
 
 ## Good to know

@@ -4,9 +4,13 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 // Only options that don't touch the bridge or the settings
-const cli = (...args) => spawnSync("node", ["bin/daily-color-hue.js", ...args], { encoding: "utf8" });
+const cli = (...args) => spawnSync("node", ["bin/dailyhue.js", ...args], { encoding: "utf8" });
 
-const { version } = JSON.parse(readFileSync("package.json", "utf8"));
+const { bin, version } = JSON.parse(readFileSync("package.json", "utf8"));
+
+test("installs as dailyhue, and as daily-color-hue so npx finds it by the package name", () => {
+  assert.deepEqual(bin, { "daily-color-hue": "bin/dailyhue.js", dailyhue: "bin/dailyhue.js" });
+});
 
 test("--version and -v show the version number", () => {
   for (const flag of ["--version", "-v"]) {
@@ -19,7 +23,7 @@ test("--version and -v show the version number", () => {
 test("--help shows how to use it", () => {
   const { status, stdout } = cli("--help");
   assert.equal(status, 0);
-  assert.match(stdout, /^Usage: daily-color-hue/);
+  assert.match(stdout, /^Usage: dailyhue/);
   assert.match(stdout, /--version/);
 });
 
