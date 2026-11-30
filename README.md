@@ -2,7 +2,7 @@
 
 Puts the day's color from [daily-color](https://github.com/druewilding/daily-color) in a Philips Hue scene, so your lights can show it too.
 
-It makes a scene called **Daily colour** in the room you choose, with every color light at full brightness. Each time it runs, the scene gets that day's color. The lights don't change by themselves: turn the scene on in the Hue app, with a switch or by voice when you want it.
+It makes a scene called **Daily color** in the room you choose, with every color light at full brightness. Each time it runs, the scene gets that day's color. The lights don't change by themselves: turn the scene on in the Hue app, with a switch or by voice when you want it.
 
 ## Install
 
@@ -25,7 +25,7 @@ The first time, it:
 1. finds your Hue bridge (or asks for its IP address, which the Hue app shows under Settings → Bridges)
 2. asks you to press the button on the bridge, so it can get an app key
 3. lists the rooms with color lights and asks which one to use
-4. makes the Daily colour scene there
+4. makes the Daily color scene there
 
 After that, running it updates the scene to the day's color. To choose another room or bridge:
 
