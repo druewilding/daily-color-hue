@@ -1,0 +1,47 @@
+{
+  "name": "daily-color-hue",
+  "version": "0.0.0",
+  "description": "Sets a Philips Hue scene to the day's color from daily-color",
+  "keywords": [
+    "color",
+    "daily",
+    "daily-color",
+    "hue",
+    "philips hue",
+    "scene"
+  ],
+  "homepage": "https://github.com/druewilding/daily-color-hue#readme",
+  "bugs": {
+    "url": "https://github.com/druewilding/daily-color-hue/issues"
+  },
+  "license": "ISC",
+  "author": "Drue Wilding",
+  "files": [
+    "bin",
+    "src"
+  ],
+  "bin": {
+    "daily-color-hue": "bin/daily-color-hue.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/druewilding/daily-color-hue.git"
+  },
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint --fix",
+    "lint:check": "eslint",
+    "package:lint": "npx npm-package-json-lint .",
+    "start": "node bin/daily-color-hue.js",
+    "test": "node --test \"test/*.js\""
+  },
+  "dependencies": {
+    "daily-color": "^4.3.0"
+  },
+  "devDependencies": {
+    "eslint-config-plus-prettier": "5.0.0"
+  },
+  "prettier": "eslint-config-plus-prettier/prettier"
+}
