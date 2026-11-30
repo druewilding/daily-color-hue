@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/druewilding/daily-color-hue/compare/v1.0.0...v1.1.0) (2026-11-30)
+
+
+### Features
+
+* Add a --version option ([#2](https://github.com/druewilding/daily-color-hue/issues/2)) ([f4c97f3](https://github.com/druewilding/daily-color-hue/commit/f4c97f3c6b5ae59bbb3c3adf46376b09cf4458c3))
+
 ## 1.0.0 (2026-11-30)
 
 
