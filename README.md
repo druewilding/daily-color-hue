@@ -4,11 +4,20 @@ Puts the day's color from [daily-color](https://github.com/druewilding/daily-col
 
 It makes a scene called **Daily colour** in the room you choose, with every color light at full brightness. Each time it runs, the scene gets that day's color. The lights don't change by themselves: turn the scene on in the Hue app, with a switch or by voice when you want it.
 
+## Install
+
+You need [Node.js](https://nodejs.org) 24 or newer, and a computer on the same network as your Hue bridge.
+
+```bash
+npm install --global daily-color-hue
+```
+
+Or run it without installing, using `npx daily-color-hue` wherever it says `daily-color-hue` below.
+
 ## Use
 
 ```bash
-npm install
-npm start
+daily-color-hue
 ```
 
 The first time, it:
@@ -21,14 +30,14 @@ The first time, it:
 After that, running it updates the scene to the day's color. To choose another room or bridge:
 
 ```bash
-npm start -- setup
+daily-color-hue setup
 ```
 
 To see another day's color, put it in the scene with `--date`. Run it again without `--date` to go back to today's color:
 
 ```bash
-npm start -- --date tomorrow
-npm start -- --date 2027-01-01
+daily-color-hue --date tomorrow
+daily-color-hue --date 2027-01-01
 ```
 
 ## Good to know
@@ -37,4 +46,14 @@ npm start -- --date 2027-01-01
 - Lights you add to the room later are put in the scene the next time it runs.
 - If you delete the scene, it makes a new one.
 - Gray days show as white, because the lights are always at full brightness, and every bulb has some colors it can't quite reach.
-- The settings, including the app key, are kept in `~/.config/daily-color-hue/config.json` and not in this repo. Anyone on your network who has the key can control your lights.
+- The settings, including the app key, are kept in `~/.config/daily-color-hue/config.json`. Anyone on your network who has the key can control your lights.
+
+## Develop
+
+```bash
+npm install
+npm start
+npm test
+```
+
+Pass options to `npm start` after `--`, like `npm start -- --date tomorrow`.
