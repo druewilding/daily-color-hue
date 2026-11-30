@@ -44,7 +44,7 @@ export function findScene(scenes, roomId) {
 export async function updateScene(bridge, { roomId, sceneId }, hex) {
   const [rooms, lights] = await Promise.all([bridge.get("room"), bridge.get("light")]);
   const room = roomsWithLights(rooms, lights).find((r) => r.id === roomId);
-  if (!room) throw new Error('The room isn\'t on the bridge any more. Run "daily-color-hue setup" to choose another.');
+  if (!room) throw new Error('The room isn\'t on the bridge any more. Run "dailyhue setup" to choose another.');
   if (!room.colorLights.length) throw new Error(`There are no color lights in ${room.name} any more.`);
 
   const actions = sceneActions(room, hex);

@@ -21,7 +21,8 @@
     "src"
   ],
   "bin": {
-    "daily-color-hue": "bin/daily-color-hue.js"
+    "daily-color-hue": "bin/dailyhue.js",
+    "dailyhue": "bin/dailyhue.js"
   },
   "repository": {
     "type": "git",
@@ -34,7 +35,7 @@
     "lint": "eslint --fix",
     "lint:check": "eslint",
     "package:lint": "npx npm-package-json-lint .",
-    "start": "node bin/daily-color-hue.js",
+    "start": "node bin/dailyhue.js",
     "test": "node --test \"test/*.js\""
   },
   "dependencies": {

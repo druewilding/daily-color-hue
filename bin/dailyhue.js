@@ -10,7 +10,7 @@ import { parseDate } from "../src/date.js";
 import { SCENE_NAME, updateScene } from "../src/scene.js";
 import { setup } from "../src/setup.js";
 
-const HELP = `Usage: daily-color-hue [setup] [--date YYYY-MM-DD|today|tomorrow|yesterday]
+const HELP = `Usage: dailyhue [setup] [--date YYYY-MM-DD|today|tomorrow|yesterday]
 
 Puts today's color in a Hue scene called "${SCENE_NAME}", with every color
 light in the room at full brightness. Turn the scene on in the Hue app, or
@@ -30,7 +30,7 @@ Options:
 Settings are kept in ${CONFIG_FILE}`;
 
 function fail(message) {
-  console.error(`daily-color-hue: ${message}`);
+  console.error(`dailyhue: ${message}`);
   process.exit(1);
 }
 
@@ -77,7 +77,7 @@ for (let i = 0; i < args.length; i++) {
     date = parseDate(value);
     if (!date) fail(`"${value ?? ""}" isn't a date like 2027-01-01, or today, tomorrow or yesterday.`);
   } else {
-    fail(`Didn't understand "${arg}". Run "daily-color-hue --help" to see what it can do.`);
+    fail(`Didn't understand "${arg}". Run "dailyhue --help" to see what it can do.`);
   }
 }
 

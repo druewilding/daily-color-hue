@@ -83,7 +83,7 @@ async function pressButton(host) {
     }
     await sleep(2000);
   }
-  throw new Error('The button wasn\'t pressed in time. Run "daily-color-hue setup" to try again.');
+  throw new Error('The button wasn\'t pressed in time. Run "dailyhue setup" to try again.');
 }
 
 async function chooseRoom(rl, bridge) {
