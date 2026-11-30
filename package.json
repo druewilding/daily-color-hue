@@ -1,6 +1,6 @@
 {
   "name": "daily-color-hue",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Sets a Philips Hue scene to the day's color from daily-color",
   "keywords": [
     "color",
