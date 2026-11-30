@@ -4,10 +4,11 @@ import { getDailyColor } from "daily-color";
 
 import { Bridge, discoverBridges, UnreachableError } from "../src/bridge.js";
 import { CONFIG_FILE, loadConfig, saveConfig } from "../src/config.js";
+import { parseDate } from "../src/date.js";
 import { SCENE_NAME, updateScene } from "../src/scene.js";
 import { setup } from "../src/setup.js";
 
-const HELP = `Usage: daily-color-hue [setup]
+const HELP = `Usage: daily-color-hue [setup] [--date YYYY-MM-DD|today|tomorrow|yesterday]
 
 Puts today's color in a Hue scene called "${SCENE_NAME}", with every color
 light in the room at full brightness. Turn the scene on in the Hue app, or
@@ -17,10 +18,11 @@ The first time, it finds your bridge, gets an app key from it and asks which
 room to use.
 
 Commands:
-  setup        find the bridge and choose the room again
+  setup               find the bridge and choose the room again
 
 Options:
-  -h, --help   show this help
+  -d, --date <date>   another day's color, like 2027-01-01 or tomorrow
+  -h, --help          show this help
 
 Settings are kept in ${CONFIG_FILE}`;
 
@@ -53,22 +55,33 @@ async function update(config, color) {
 }
 
 const args = process.argv.slice(2);
-if (args.includes("-h") || args.includes("--help")) {
-  console.log(HELP);
-  process.exit(0);
-}
-if (args.length > 1 || (args.length === 1 && args[0] !== "setup")) {
-  fail(`Didn't understand "${args.join(" ")}". Run "daily-color-hue --help" to see what it can do.`);
+let runSetup = false;
+let date = new Date();
+
+for (let i = 0; i < args.length; i++) {
+  const arg = args[i];
+  if (arg === "-h" || arg === "--help") {
+    console.log(HELP);
+    process.exit(0);
+  } else if (arg === "setup") {
+    runSetup = true;
+  } else if (arg === "-d" || arg === "--date" || arg.startsWith("--date=")) {
+    const value = arg.startsWith("--date=") ? arg.slice(7) : args[++i];
+    date = parseDate(value);
+    if (!date) fail(`"${value ?? ""}" isn't a date like 2027-01-01, or today, tomorrow or yesterday.`);
+  } else {
+    fail(`Didn't understand "${arg}". Run "daily-color-hue --help" to see what it can do.`);
+  }
 }
 
 try {
   let config = await loadConfig();
-  if (!config || args[0] === "setup") {
+  if (!config || runSetup) {
     config = await setup(config);
     await saveConfig(config);
   }
 
-  const color = getDailyColor();
+  const color = getDailyColor(date);
   const { room, sceneId, created } = await update(config, color);
   if (config.scene !== sceneId || config.room.name !== room.name) {
     config.scene = sceneId;

@@ -24,6 +24,13 @@ After that, running it updates the scene to the day's color. To choose another r
 npm start -- setup
 ```
 
+To see another day's color, put it in the scene with `--date`. Run it again without `--date` to go back to today's color:
+
+```bash
+npm start -- --date tomorrow
+npm start -- --date 2027-01-01
+```
+
 ## Good to know
 
 - White-only lights are in the scene too, on at full brightness, because the bridge wants every light in the room in a scene. It says which ones.
