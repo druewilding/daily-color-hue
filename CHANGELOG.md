@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/druewilding/daily-color-hue/compare/v1.1.0...v1.2.0) (2026-11-30)
+
+
+### Features
+
+* Install the command as dailyhue ([#4](https://github.com/druewilding/daily-color-hue/issues/4)) ([0f9aa3a](https://github.com/druewilding/daily-color-hue/commit/0f9aa3a0f4b8227593f927e031de5e17e47c18e6))
+
 ## [1.1.0](https://github.com/druewilding/daily-color-hue/compare/v1.0.0...v1.1.0) (2026-11-30)
 
 
