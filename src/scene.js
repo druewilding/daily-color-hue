@@ -17,13 +17,22 @@ export function roomsWithLights(rooms, lights) {
   });
 }
 
-// Every light on, at full brightness, in the color
-export function sceneActions(lights, hex) {
+// Every light on at full brightness, with the color lights in the color. The
+// bridge won't take a scene that leaves out any of the room's lights, so
+// white-only lights are in it too. Lights that only switch on and off can't
+// be given a brightness.
+export function sceneActions(room, hex) {
   const xy = hexToXy(hex);
-  return lights.map((light) => ({
-    target: { rid: light.id, rtype: "light" },
-    action: { on: { on: true }, dimming: { brightness: 100 }, color: { xy } },
-  }));
+  return [
+    ...room.colorLights.map((light) => ({
+      target: { rid: light.id, rtype: "light" },
+      action: { on: { on: true }, dimming: { brightness: 100 }, color: { xy } },
+    })),
+    ...room.whiteLights.map((light) => ({
+      target: { rid: light.id, rtype: "light" },
+      action: light.dimming ? { on: { on: true }, dimming: { brightness: 100 } } : { on: { on: true } },
+    })),
+  ];
 }
 
 export function findScene(scenes, roomId) {
@@ -38,7 +47,7 @@ export async function updateScene(bridge, { roomId, sceneId }, hex) {
   if (!room) throw new Error('The room isn\'t on the bridge any more. Run "daily-color-hue setup" to choose another.');
   if (!room.colorLights.length) throw new Error(`There are no color lights in ${room.name} any more.`);
 
-  const actions = sceneActions(room.colorLights, hex);
+  const actions = sceneActions(room, hex);
 
   if (sceneId) {
     try {

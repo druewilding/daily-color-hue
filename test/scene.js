@@ -57,11 +57,21 @@ test("sorts each room's lights into color and white", () => {
   );
 });
 
-test("the scene turns every light on, at full brightness, in the color", () => {
-  assert.deepEqual(sceneActions([{ id: "lamp" }], "#ff0000"), [
+test("the scene turns every light on, at full brightness, with the color lights in the color", () => {
+  const room = { colorLights: [{ id: "lamp" }], whiteLights: [{ id: "ceiling", dimming: {} }, { id: "plug" }] };
+  assert.deepEqual(sceneActions(room, "#ff0000"), [
     {
       target: { rid: "lamp", rtype: "light" },
       action: { on: { on: true }, dimming: { brightness: 100 }, color: { xy: { x: 0.6401, y: 0.33 } } },
+    },
+    {
+      target: { rid: "ceiling", rtype: "light" },
+      action: { on: { on: true }, dimming: { brightness: 100 } },
+    },
+    {
+      // Only switches on and off, so it has no brightness
+      target: { rid: "plug", rtype: "light" },
+      action: { on: { on: true } },
     },
   ]);
 });
@@ -97,7 +107,11 @@ test("makes the scene the first time", async () => {
   assert.equal(resource, "scene");
   assert.equal(body.metadata.name, SCENE_NAME);
   assert.deepEqual(body.group, { rid: "living", rtype: "room" });
-  assert.equal(body.actions.length, 1);
+  // The bridge wants every light in the room, white ones too
+  assert.deepEqual(
+    body.actions.map((action) => action.target.rid),
+    ["lamp", "ceiling"]
+  );
 });
 
 test("uses a scene of the same name if the known one was deleted", async () => {

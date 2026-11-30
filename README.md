@@ -26,7 +26,7 @@ npm start -- setup
 
 ## Good to know
 
-- White-only lights are left out of the scene, and it says which ones.
+- White-only lights are in the scene too, on at full brightness, because the bridge wants every light in the room in a scene. It says which ones.
 - Lights you add to the room later are put in the scene the next time it runs.
 - If you delete the scene, it makes a new one.
 - Gray days show as white, because the lights are always at full brightness, and every bulb has some colors it can't quite reach.

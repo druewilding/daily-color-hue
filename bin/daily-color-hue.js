@@ -82,7 +82,7 @@ try {
   );
   if (room.whiteLights.length) {
     const names = room.whiteLights.map((light) => light.metadata.name).join(", ");
-    console.log(`Left out ${names}, which can only be white.`);
+    console.log(`${names} can only be white, so the scene has them on in white.`);
   }
 } catch (error) {
   fail(error.message);
