@@ -1,6 +1,6 @@
 {
   "name": "daily-color-hue",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Gives your Philips Hue lights a new scene each day, from the day's color and colors that go with it",
   "keywords": [
     "color",

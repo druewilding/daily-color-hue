@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.3.0](https://github.com/druewilding/daily-color-hue/compare/v1.2.1...v1.3.0) (2026-12-14)
+
+
+### Features
+
+* Give some lights colors that go with the day's color ([#10](https://github.com/druewilding/daily-color-hue/issues/10)) ([26fc405](https://github.com/druewilding/daily-color-hue/commit/26fc405dba1cf55bd986e5f79b43a0273a92588c))
+
+
+### Continuous Integration
+
+* Bring the code quality checks up to date ([#9](https://github.com/druewilding/daily-color-hue/issues/9)) ([4835828](https://github.com/druewilding/daily-color-hue/commit/4835828d569a6d0eb2c4e88bdb8b77933f2df3aa))
+* Use the shared release and update workflows ([#8](https://github.com/druewilding/daily-color-hue/issues/8)) ([4c4b480](https://github.com/druewilding/daily-color-hue/commit/4c4b480825bc41c81167679af0d6bf26b5db31aa))
+
 ## [1.2.1](https://github.com/druewilding/daily-color-hue/compare/v1.2.0...v1.2.1) (2026-11-30)
 
 
