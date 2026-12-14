@@ -17,7 +17,8 @@ light in the room at full brightness. Turn the scene on in the Hue app, or
 with a switch, to see it.
 
 The first time, it finds your bridge, gets an app key from it and asks which
-room to use.
+room to use, and which lights (if any) should have colors that go with the
+day's color.
 
 Commands:
   setup               find the bridge and choose the room again
@@ -43,7 +44,11 @@ function swatch(hex) {
 // If the bridge doesn't answer, it may have a new IP address, so look for it by its id
 async function update(config, color) {
   const run = () =>
-    updateScene(new Bridge(config.bridge.host, config.key), { roomId: config.room.id, sceneId: config.scene }, color);
+    updateScene(
+      new Bridge(config.bridge.host, config.key),
+      { roomId: config.room.id, sceneId: config.scene, harmony: config.room.harmony },
+      color
+    );
   try {
     return await run();
   } catch (error) {
@@ -89,7 +94,7 @@ try {
   }
 
   const color = getDailyColor(date);
-  const { room, sceneId, created } = await update(config, color);
+  const { room, sceneId, created, harmony } = await update(config, color);
   if (config.scene !== sceneId || config.room.name !== room.name) {
     config.scene = sceneId;
     config.room.name = room.name;
@@ -100,6 +105,13 @@ try {
   console.log(
     `${swatch(color)} ${color}  ${created ? "Made" : "Updated"} the "${SCENE_NAME}" scene in ${room.name} (${count} light${count === 1 ? "" : "s"}).`
   );
+  if (harmony) {
+    const swatches = [...new Set(harmony.colors)].map((hex) => `${swatch(hex)} ${hex}`).join(" ");
+    const names = harmony.lights.map((light) => light.metadata.name);
+    const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
+    const name = harmony.name[0].toUpperCase() + harmony.name.slice(1);
+    console.log(`${swatches}  ${name} colors, on ${list}.`);
+  }
   if (room.whiteLights.length) {
     const names = room.whiteLights.map((light) => light.metadata.name).join(", ");
     console.log(`${names} can only be white, so the scene has them on in white.`);

@@ -26,7 +26,8 @@ export async function setup(old) {
     console.log(`Connected to the bridge (${id}).\n`);
 
     const room = await chooseRoom(rl, bridge);
-    return { bridge: { id, host }, key: bridge.key, room: { id: room.id, name: room.name } };
+    const harmony = await chooseHarmonyLights(rl, room);
+    return { bridge: { id, host }, key: bridge.key, room: { id: room.id, name: room.name, harmony } };
   } finally {
     rl.close();
   }
@@ -99,6 +100,33 @@ async function chooseRoom(rl, bridge) {
     console.log(`  ${i + 1}. ${room.name} (${count} light${count === 1 ? "" : "s"})`);
   });
   return choices[await pick(rl, "Which room? ", choices.length)];
+}
+
+// With more than one color light, asks which (if any) should have colors that
+// go with the day's color instead of the color itself
+async function chooseHarmonyLights(rl, room) {
+  const lights = [...room.colorLights].sort((a, b) => a.metadata.name.localeCompare(b.metadata.name));
+  if (lights.length < 2) return [];
+
+  console.log("\nThe lights can all have the day's color, or some can have colors that go with it.");
+  console.log("Each day picks split complementary, analogous, triadic or tetradic colors.");
+  console.log(`Color lights in ${room.name}:`);
+  lights.forEach((light, i) => console.log(`  ${i + 1}. ${light.metadata.name}`));
+  for (;;) {
+    const answer = await rl.question("Which should have the other colors? (like 2,4, or Enter for none) ");
+    const chosen = parseNumbers(answer, lights.length);
+    if (chosen) return chosen.map((i) => lights[i].id);
+    console.log(`Type numbers from 1 to ${lights.length}, leaving at least one light for the day's color.`);
+  }
+}
+
+// Numbers from 1 to count, separated by commas or spaces, counting from 0.
+// Nothing means none; returns null if they don't make sense or take every one.
+export function parseNumbers(text, count) {
+  const parts = text.split(/[\s,]+/).filter(Boolean);
+  const numbers = [...new Set(parts.map(Number))];
+  if (numbers.some((n) => !Number.isInteger(n) || n < 1 || n > count) || numbers.length >= count) return null;
+  return numbers.map((n) => n - 1);
 }
 
 // Asks for a number from 1 to count until it gets one, and returns it counting from 0
