@@ -1,12 +1,14 @@
 {
   "name": "daily-color-hue",
   "version": "1.2.1",
-  "description": "Sets a Philips Hue scene to the day's color from daily-color",
+  "description": "Gives your Philips Hue lights a new scene each day, from the day's color and colors that go with it",
   "keywords": [
     "color",
+    "color harmony",
     "daily",
     "daily-color",
     "hue",
+    "palette",
     "philips hue",
     "scene"
   ],

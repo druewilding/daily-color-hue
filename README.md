@@ -2,7 +2,7 @@
 
 Puts the day's color from [daily-color](https://github.com/druewilding/daily-color) in a Philips Hue scene, so your lights can show it too.
 
-It makes a scene called **Daily color** in the room you choose, with every color light at full brightness. Each time it runs, the scene gets that day's color. The lights don't change by themselves: turn the scene on in the Hue app, with a switch or by voice when you want it.
+It makes a scene called **Daily color** in the room you choose, with every color light at full brightness. Each time it runs, the scene gets that day's color. Some of the lights can have colors that go with it instead, so you get a new scene each day. The lights don't change by themselves: turn the scene on in the Hue app, with a switch or by voice when you want it.
 
 ## Install
 
@@ -25,7 +25,8 @@ The first time, it:
 1. finds your Hue bridge (or asks for its IP address, which the Hue app shows under Settings → Bridges)
 2. asks you to press the button on the bridge, so it can get an app key
 3. lists the rooms with color lights and asks which one to use
-4. makes the Daily color scene there
+4. lists the room's color lights and asks which (if any) should have colors that go with the day's color
+5. makes the Daily color scene there
 
 After that, running it updates the scene to the day's color. To choose another room or bridge:
 
@@ -39,6 +40,17 @@ To see another day's color, put it in the scene with `--date`. Run it again with
 dailyhue --date tomorrow
 dailyhue --date 2027-01-01
 ```
+
+## Colors that go with it
+
+In a room with several color lights, you can choose some to have colors that go with the day's color, from [daily-color's palette](https://github.com/druewilding/daily-color#use). In a room with five lights, choosing two of them puts three on the day's color and two on the others. Each day picks one way of choosing them:
+
+- **split complementary**: either side of the opposite color
+- **analogous**: either side of the day's color
+- **triadic**: a third of the way round the color wheel each way
+- **tetradic**: a quarter of the way round each way (with two lights; with one, the opposite color)
+
+It looks random, but it comes from the day's color, so a day always gets the same scene. If you have more of these lights than the day has colors, they take turns. To choose other lights, run `dailyhue setup` again.
 
 ## Good to know
 
